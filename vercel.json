@@ -12,13 +12,13 @@
       ]
     },
     {
-      "source": "/(.+\\.(png|jpg|jpeg|gif|svg|webp|ico|woff2?))",
+      "source": "/:path*\\.(png|jpg|jpeg|gif|svg|webp|ico|woff2?)",
       "headers": [
         { "key": "Cache-Control", "value": "max-age=31536000, public" }
       ]
     },
     {
-      "source": "/(.*\\.html)",
+      "source": "/:path*.html",
       "headers": [
         { "key": "Cache-Control", "value": "max-age=3600, public" }
       ]
