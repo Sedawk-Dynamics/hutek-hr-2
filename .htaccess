@@ -1,0 +1,35 @@
+# ════════════════════════════════════════════════════
+#  Hutek HR — Apache .htaccess
+#  Enables clean URLs: /services → serves index.html
+#  Upload this file to your hosting root alongside index.html
+# ════════════════════════════════════════════════════
+
+Options -MultiViews
+RewriteEngine On
+RewriteBase /
+
+# Serve existing files and directories as-is (CSS, images, assets/)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Route all clean paths to index.html
+RewriteRule ^ index.html [L]
+
+# Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Security headers
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+# Cache assets
+<FilesMatch "\.(png|jpg|jpeg|gif|svg|webp|ico|woff2?)$">
+  Header set Cache-Control "max-age=31536000, public"
+</FilesMatch>
+
+# Cache HTML short (so updates show quickly)
+<FilesMatch "\.html$">
+  Header set Cache-Control "max-age=3600, public"
+</FilesMatch>
